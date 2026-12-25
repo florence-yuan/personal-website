@@ -383,7 +383,8 @@ text-rendering: optimizeSpeed;
     width: 100%;
     display: flex;
     justify-content: space-evenly;
-    gap: 1rem;
+    /* justify-content: center; */
+    gap: 3rem;
     margin: 2rem 0;
 }
 
@@ -398,11 +399,13 @@ text-rendering: optimizeSpeed;
 .poem-pic {
     display: block;
     position: relative;
-    width: 30rem;
-    height: 35rem;
-    background-size: 90%;
+    width: 22rem;
+    height: 30rem;
+    /* background-size: 90%;
     background-repeat: no-repeat;
-    background-position: center;
+    background-position: center; */
+    background-image: url(../assets/images/noise.png);
+    border: 1px solid;
 }
 
 .poem-pic::after {
@@ -422,17 +425,17 @@ text-rendering: optimizeSpeed;
 }
 
 .poem-pic:nth-child(1) {
-    background-image: url(../assets/images/calligrammes/white1.png);
+    /* background-image: url(../assets/images/calligrammes/white1.png); */
     background-color: #d62337;
 }
 
 .poem-pic:nth-child(2) {
-    background-image: url(../assets/images/calligrammes/white2.png);
+    /* background-image: url(../assets/images/calligrammes/white2.png); */
     background-color: #fbd308;
 }
 
 .poem-pic:nth-child(3) {
-    background-image: url(../assets/images/calligrammes/white3.png);
+    /* background-image: url(../assets/images/calligrammes/white3.png); */
     background-color: #2d44ed;
     background-size: 80%;
 }
