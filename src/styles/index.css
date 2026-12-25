@@ -276,27 +276,83 @@ text-rendering: optimizeSpeed;
     margin: 3rem 0 4rem;
 }
 
-.project-pic {
+.project-card {
+    position: relative;
     width: 30rem;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: black;
+    transform: translateX(-100%);
+    transition: all 0.3s ease-in-out;
+    z-index: -1;
+}
+
+.project-card:hover::before {
+    transform: translateX(-0%);
+}
+
+.card__bg {
+    width: 100%;
     height: 25rem;
     background-position: center;
     background-size: contain;
+    mix-blend-mode: hard-light;
 }
 
-.project-pic:nth-child(1) {
+.project-card:nth-child(1) > .card__bg {
     background-image: url(../assets/images/hero/symphony_cover.png);
     filter: saturate(2);
 }
 
-.project-pic:nth-child(2) {
+.project-card:nth-child(2) > .card__bg {
     background-image: url(../assets/images/hero/hypertext_cover.png);
 }
 
-.project-pic:nth-child(3) {
+.project-card:nth-child(3) > .card__bg {
     background-image:     url(../assets/images/noise.png),
     url(../assets/images/hero/visual_poetry_cover.png);
     background-size: 30%, 120%;
     background-repeat: repeat, no-repeat;
+}
+
+.card__label {
+    width: 90%;
+    display: flex;
+    gap: 1em;
+    margin: 1.5em 0;
+    line-height: 1.6;
+    transform: translateX(0);
+    transition: all 0.3s ease-in-out;
+    transition-delay: 0.1s;
+}
+
+.card__label::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    width: 1.6rem;
+    height: 1.6rem;
+    background-image: url(../assets/icons/arrow_right.svg);
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.project-card:hover > .card__label {
+    color: white;
+    transform: translateX(5%);
+}
+
+.project-card:hover > .card__label::before {
+    filter: invert(1);
 }
 
 /* Intro Section */
